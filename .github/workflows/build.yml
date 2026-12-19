@@ -108,7 +108,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          path: artifacts
+          name: linux-packages
+          path: artifacts/linux-packages
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-dmg
+          path: artifacts/macos-dmg
       - uses: softprops/action-gh-release@v2
         with:
           files: |
