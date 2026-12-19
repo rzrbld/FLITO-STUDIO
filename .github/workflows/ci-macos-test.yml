@@ -1,0 +1,7 @@
+name: macos-runner-test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - run: echo "macOS runner OK"; sw_vers
