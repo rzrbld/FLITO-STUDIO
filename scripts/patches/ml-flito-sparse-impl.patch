@@ -1,0 +1,20 @@
+diff --git a/src/lito/models/point_decoder.py b/src/lito/models/point_decoder.py
+index 49c111a..c6b5ad2 100644
+--- a/src/lito/models/point_decoder.py
++++ b/src/lito/models/point_decoder.py
+@@ -2041,11 +2041,13 @@ class MeshDecoder_v2(torch.nn.Module):
+             log_sampling=True,
+         ),
+         # sparse upsample head
+-        sparse_impl: str = "trellis",  # "trellis" (spconv, as trained) or "lito" (`sparse_mesh_head`, no spconv)
++        sparse_impl: str = "auto",  # "auto" ("trellis" when its CUDA modules import, else "lito"), "trellis", or "lito"
+         conv_backend: str = "auto",  # sparse_impl="lito": `sparse_mesh_head.CONV_BACKENDS` of the 3x3x3 convs
+     ):
+         super().__init__()
+-        assert sparse_impl in ("trellis", "lito"), f"unknown sparse_impl {sparse_impl!r}"
++        assert sparse_impl in ("auto", "trellis", "lito"), f"unknown sparse_impl {sparse_impl!r}"
++        if sparse_impl == "auto":
++            sparse_impl = "trellis" if TRELLIS_IMPORTED else "lito"
+         self.dim_latent = dim_latent
+         self.grid_size = grid_size
+         self.model_vertex_normal = model_vertex_normal

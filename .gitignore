@@ -1,0 +1,10 @@
+dist/
+dist-electron/
+.DS_Store
+*.log
+node_modules/
+*.pyc
+__pycache__/
+src-tauri/gen/
+src-tauri/gen/schemas/
+src-tauri/target/

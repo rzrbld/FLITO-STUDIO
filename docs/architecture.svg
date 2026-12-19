@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15151d"/>
+      <stop offset="1" stop-color="#0e0e14"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" rx="20" fill="#08080b"/>
+  <text x="60" y="58" fill="#ffffff" font-size="22" font-weight="600" letter-spacing="-0.3">img23d architecture</text>
+  <text x="60" y="82" fill="#8a8a99" font-size="13">A Rust desktop shell around Apple's FLiTo, with a web-native review studio.</text>
+
+  <g>
+    <rect x="60" y="110" width="840" height="92" rx="14" fill="url(#panel)" stroke="#8b5cf6" stroke-opacity="0.55"/>
+    <rect x="60" y="110" width="6" height="92" rx="3" fill="url(#accent)"/>
+    <text x="86" y="146" fill="#ffffff" font-size="15" font-weight="600">img23d shell — Rust · Tauri v2</text>
+    <text x="86" y="170" fill="#9a9aa8" font-size="12.5">native window · file dialogs · config · Python sidecar supervision</text>
+    <text x="86" y="188" fill="#5f5f6e" font-size="11">~30 MB binary, system webview (WKWebView / WebKitGTK)</text>
+  </g>
+
+  <g>
+    <rect x="60" y="228" width="840" height="92" rx="14" fill="url(#panel)" stroke="#26262f"/>
+    <rect x="60" y="228" width="6" height="92" rx="3" fill="url(#accent)"/>
+    <text x="86" y="264" fill="#ffffff" font-size="15" font-weight="600">Studio UI — React · three.js · Spark.js</text>
+    <text x="86" y="288" fill="#9a9aa8" font-size="12.5">drag &amp; drop upload · Gaussian splat viewer · mesh corrections · history · exports</text>
+    <text x="86" y="306" fill="#5f5f6e" font-size="11">WebGL2 splat rendering, GLB review with wireframe / grid / screenshots</text>
+  </g>
+
+  <g>
+    <rect x="60" y="346" width="840" height="92" rx="14" fill="url(#panel)" stroke="#26262f"/>
+    <rect x="60" y="346" width="6" height="92" rx="3" fill="url(#accent)"/>
+    <text x="86" y="382" fill="#ffffff" font-size="15" font-weight="600">Studio backend — Python · FastAPI</text>
+    <text x="86" y="406" fill="#9a9aa8" font-size="12.5">jobs · history · mesh simplification / smoothing / repair · colour grade · exports</text>
+    <text x="86" y="424" fill="#5f5f6e" font-size="11">model downloads, hardware probing, SSE progress, engine lifecycle</text>
+  </g>
+
+  <g>
+    <rect x="60" y="464" width="840" height="92" rx="14" fill="url(#panel)" stroke="#26262f"/>
+    <rect x="60" y="464" width="6" height="92" rx="3" fill="url(#accent)"/>
+    <text x="86" y="500" fill="#ffffff" font-size="15" font-weight="600">FLiTo engine — upstream ml-flito</text>
+    <text x="86" y="524" fill="#9a9aa8" font-size="12.5">background removal · FLiTo generator · LiTo tokenizer · FlexiCubes SDF mesh</text>
+    <text x="86" y="542" fill="#5f5f6e" font-size="11">NVIDIA CUDA on Linux, Apple silicon (MLX) on macOS</text>
+  </g>
+
+  <g stroke="#8b5cf6" stroke-width="1.6" fill="none">
+    <line x1="480" y1="202" x2="480" y2="226" marker-end="url(#arrow)"/>
+    <line x1="480" y1="320" x2="480" y2="344" marker-end="url(#arrow)"/>
+    <line x1="480" y1="438" x2="480" y2="462" marker-end="url(#arrow)"/>
+  </g>
+  <text x="496" y="218" fill="#7c7c8c" font-size="10.5" font-family="ui-monospace, monospace">IPC + file dialogs</text>
+  <text x="496" y="336" fill="#7c7c8c" font-size="10.5" font-family="ui-monospace, monospace">HTTP + SSE · 127.0.0.1:7317</text>
+  <text x="496" y="454" fill="#7c7c8c" font-size="10.5" font-family="ui-monospace, monospace">HTTP + SSE · 127.0.0.1:7318</text>
+</svg>

@@ -1,0 +1,24 @@
+services:
+  img23d:
+    image: img23d:local
+    ports:
+      - "7317:7317"
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      # Host runtime (the env that runs the desktop app), FLiTo checkout and data.
+      - ${IMG23D_RUNTIME:-${HOME}/.img23d/runtime/.pixi/envs/default}:/runtime:ro
+      - ${IMG23D_FLITO:-${HOME}/.img23d/ml-flito}:/flito
+      - ${IMG23D_DATA:-${HOME}/.img23d/data}:/data
+      - ${HOME}/.cache/torch:/root/.cache/torch
+      - ${HOME}/.u2net:/root/.u2net:ro
+    restart: unless-stopped
+    stop_grace_period: 30s

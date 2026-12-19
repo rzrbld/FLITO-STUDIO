@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "img23d",
+  "version": "0.1.0",
+  "identifier": "dev.img23d.studio",
+  "build": {
+    "beforeDevCommand": "npm run dev:vite",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build:vite",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "img23d — FLiTo Studio",
+        "width": 1480,
+        "height": 940,
+        "minWidth": 1120,
+        "minHeight": 720,
+        "center": true,
+        "backgroundColor": "#08080b",
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "dmg", "app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": ["../backend/**/*", "../scripts/**/*"],
+    "linux": {
+      "deb": {
+        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "curl", "git", "bash"]
+      },
+      "rpm": {
+        "depends": ["webkit2gtk4.1", "gtk3", "curl", "git", "bash"]
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "signingIdentity": null
+    }
+  }
+}
